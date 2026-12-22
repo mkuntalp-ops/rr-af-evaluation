@@ -90,8 +90,7 @@ The deep-learning reference depends on the hardware and may differ slightly.
 
 ## Licences and sources
 
-No licence file has been added yet. The authors plan to release the code and the saved models under the MIT
-licence once the copyright holders are listed; until then no licence is granted.
+The code and the saved models are released under the MIT licence (see `LICENSE`).
 
 The result files contain information from the following databases, which PhysioNet makes available under the
 [Open Data Commons Attribution License v1.0](https://opendatacommons.org/licenses/by/1-0/); please cite them
