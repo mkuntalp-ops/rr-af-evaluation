@@ -1,0 +1,7 @@
+set,class,windows,dfa_a2_defined,dfa_a2_missing_share
+development 30 s,all,244423,443,0.9981875682730349
+development 30 s,non-AF,112171,0,1.0
+development 30 s,AF,132252,443,0.9966503342104467
+CinC 2017 30 s,all,8176,29,0.9964530332681018
+CinC 2017 30 s,non-AF,7442,22,0.9970438054286482
+CinC 2017 30 s,AF,734,7,0.9904632152588556

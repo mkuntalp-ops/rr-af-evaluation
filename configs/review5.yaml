@@ -1,0 +1,19 @@
+# Analyses requested by the fifth review round (docs/reviews/review_round5.md; GPT-6.2 Sol in Perplexity,
+# per the researcher; an AI review). Approved by the researcher on 2026-12-22. All are post hoc: none is
+# used to choose a model, feature set or threshold, and no primary result is replaced.
+# Disclosure: the CinC flow by class and the MITDB common-window point estimates (specificity 96.9% vs
+# 91.8%, PPV 79.6% vs 60.2%) had been seen in a read-only check before this file was written; the
+# confidence intervals had not.
+results_dir: results/review5
+release_dir: data/release/predictions_v1     # local only (data/ is not in git); publication is the authors' decision
+bootstrap: {n: 2000, seed: 0}
+threshold: 0.5
+# PAPER-01: primary model on MITDB, primary rule vs all reference beats kept, on the windows present
+# under both rules, labels fixed to the primary ones; paired subject-clustered bootstrap (unadjusted).
+mitdb_common:
+  primary: data/predictions/phase2/ext__afdb+ltafdb__mitdb__w60.parquet
+  all_beats: data/predictions/review1/r1_primary__mitdb_keep.parquet
+# PAPER-04: split audit. Folds are rebuilt from the seeds and compared with the run record; one fold is
+# refitted to check that imputation uses training rows only and that the saved scores are reproduced.
+split_audit: {run: results/run_ref_exclude_labelled.json, interim: data/interim/ref_exclude.parquet,
+              predictions: data/predictions/ref_exclude_labelled.parquet, refit: {repeat: 0, fold: 0}, tolerance: 1.0e-6}

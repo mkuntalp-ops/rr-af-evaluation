@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rraf"
+version = "0.1.0"
+description = "Leakage-free evaluation of RR-interval atrial fibrillation detection (AFDB, LTAFDB)."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+    "wfdb>=4.1",
+    "pyyaml>=6",
+    "matplotlib>=3.9",
+    "joblib>=1.4",
+    "torch>=2.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

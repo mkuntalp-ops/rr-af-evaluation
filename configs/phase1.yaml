@@ -1,0 +1,22 @@
+# Phase 1 (E1-E5). The thesis settings are kept except XGBoost column subsampling (K7);
+# deviations are separate arms, not replacements.
+datasets_root: data/raw   # relative to the project root
+window: {length_s: 60, min_rr: 20, rr_min: 0.25, rr_max: 2.5, af_threshold: 0.5}
+arms:
+  thesis:      {afdb: qrsc+qrs, ltafdb: qrs, ectopy: bridge}   # reproduces the thesis window counts
+  ref_bridge:  {afdb: qrsc+qrs, ltafdb: atr, ectopy: bridge}
+  ref_exclude: {afdb: qrsc+qrs, ltafdb: atr, ectopy: exclude}
+  ref_keep:    {afdb: qrsc+qrs, ltafdb: atr, ectopy: keep}
+# Primary analysis, researcher decision K1 (2026-12-21): reference beats, RR next to ectopy excluded,
+# windows before the first rhythm label excluded. The thesis arm stays as the comparison.
+primary: {arm: ref_exclude, drop_unlabelled: true, tag: ref_exclude_labelled}
+models:   # fixed settings from the thesis, no tuning
+  lr:  {class_weight: balanced, solver: liblinear}
+  rf:  {n_estimators: 400, class_weight: balanced}
+  # K7: the thesis code also used colsample_bytree 0.8; this project keeps 1.0 (the value every result used)
+  xgb: {n_estimators: 300, max_depth: 5, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 1.0}
+threshold: 0.5        # fixed in advance, never tuned
+model_seed: 42
+holdout: {test_size: 0.2, seed: 42}
+cv: {n_splits: 5, repeats: 5, seeds: [0, 1, 2, 3, 4]}
+bootstrap: {n: 2000, seed: 0}

@@ -1,0 +1,55 @@
+{
+ "device": "mps",
+ "torch": "2.16.0",
+ "truncated_windows": 0.0,
+ "dl": {
+  "max_len": 240,
+  "epochs": 8,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "seed": 0
+ },
+ "note": "MPS kernels are not bit-for-bit deterministic",
+ "utc": "2026-12-21T05:55:48+00:00",
+ "command": [
+  "scripts/run_dl.py"
+ ],
+ "git_commit": "NO_GIT_REPOSITORY",
+ "code_sha256": {
+  "configs/phase1.yaml": "1d73e068cd71672c8e5532c2c922b76deebdd7a728aa10a8582ef98d383e2414",
+  "configs/phase2.yaml": "4c96180b698780c141a872504cdd2382c156898d5a54d96772c3da238e37ff8a",
+  "scripts/annotation_audit.py": "3ce69e1fac90e1dae82605f8ed487bc82c041880e7d6b8406ce40dff3d6cdeee",
+  "scripts/build_features.py": "7ffa1caa7c6cc315b4f00674e3adad8e8114a7a67a562e08d144b74c769a0cfd",
+  "scripts/build_phase2.py": "c578062210c0974f59a7fbab3096f678aa0539d6609f80ec1809c318bcfad1c0",
+  "scripts/error_analysis.py": "daaa9a788b3312a5fccdb1a50f59372d793cc5bdfcc437054da26257a7e13dd1",
+  "scripts/evaluate.py": "48e3948fabb5c846918a2cd4779c60eefe4489f1d862adfbdeb4c7540c309f80",
+  "scripts/make_figures.py": "f722ec3031ddce3eccd20585abb861f21b5c66db7162d84a88cca2a4f34e14a9",
+  "scripts/make_tables.py": "398dbcfb453ef6f2afb4e9207245b1e66b0dc7be4b694b0b18038ebf29530c5a",
+  "scripts/run_dl.py": "9cdb1e51658347f02a2880e7a4097ffbe4e60a89c4cc35f89965dc26c496a9fe",
+  "scripts/run_external.py": "cbc268038cd56301b7f4777f94e6a5a1a4784fb69e29ed4482de6f6c5c55e4af",
+  "scripts/run_models.py": "5d1f165b05b52d5a7abeb7fd6fef15593d42273ced9444a8c36c5d4d317caa4a",
+  "src/rraf/__init__.py": "51b3d4f5ad4df86ba4172a6ecb8df4ac2f77c533708824338823ec9da10fd8e5",
+  "src/rraf/cinc.py": "288b0d2ae377f0a698fd05c938a050a692576a3987d6d23ef89345aa7507ddb1",
+  "src/rraf/dataset.py": "8876f1c1153712b94b5372364b402a483c72534f98e05c19e697e7b2b5cab1ad",
+  "src/rraf/features.py": "25d3184e170ea43a3f07a60e3f95c111c54934c3c7b66aa1089043affe0bf37b",
+  "src/rraf/io.py": "37245dfd29410944aaf8c04dd980bf9a6561dcac5e72127ba6ca407d455c6b1c",
+  "src/rraf/metrics.py": "1f8a59e7b4f04639ce0b6b488cb08ae986c9b08e338e38e3f53e1cfb3d302795",
+  "src/rraf/models.py": "30750c3838b5796dab6c013781da981ea8543da7b73318ea4422b91b02f4fe15",
+  "src/rraf/rr.py": "bec735449d6efd98db4ba69162923c79fbfe6178efbebfd5d65a36e98189ddf1",
+  "src/rraf/runinfo.py": "d947d9eb4f839d04132a845cb53cf5097e7a44b0541a9e391bfe6938b7ce6625"
+ },
+ "input_sha256": {
+  "data/interim/phase2/dev_w60.parquet": "326c2a5aee3228d77c52afee6b8beab22e821ea760b72788a36fa9913d6c786e"
+ },
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.10.0",
+  "xgboost": "3.4.1",
+  "wfdb": "6.3.0"
+ },
+ "python": "3.12.13",
+ "platform": "macOS-27.3-arm64-arm-64bit",
+ "backend": "CPU"
+}

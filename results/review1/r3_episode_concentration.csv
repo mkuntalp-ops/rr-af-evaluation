@@ -1,0 +1,7 @@
+tag,subjects,subjects_at_risk,subjects_with_episode,episodes,top10pct_subjects,top10pct_share
+ref_exclude_labelled,109,76,57,586,8,0.5750853242320819
+ext__afdb__ltafdb__w60,84,53,30,313,6,0.7124600638977636
+ext__ltafdb__afdb__w60,25,23,22,470,3,0.425531914893617
+ext__afdb+ltafdb__mitdb__w60,45,42,9,14,5,0.7142857142857143
+ext__afdb+ltafdb__nsrdb__w60,18,18,9,221,2,0.6153846153846154
+ext__afdb+ltafdb__cinc2017__w30,7344,6704,606,606,671,1.0

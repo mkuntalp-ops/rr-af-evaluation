@@ -1,0 +1,9 @@
+# Follow-up checks after the second pass of the GPT-6.2 Sol review (docs/reviews/review_round6.md; an AI review).
+# Approved by the researcher on 2026-12-22. Post hoc verification only: no model, label, fold or threshold changes.
+# Disclosure: the MITDB counts by label definition had been seen in a read-only check before this file was written.
+results_dir: results/review6
+threshold: 0.5
+# PAPER-11: outcome counts on MITDB with all reference beats kept, under both label definitions
+# (score files: configs/review5.yaml, mitdb_common).
+# PAPER-04: refit the primary XGBoost models (both feature sets) in all 25 folds; compare with the saved scores.
+refit: {feature_sets: [time+nonlinear, time], tolerance: 1.0e-6, workers: 3, threads: 3}

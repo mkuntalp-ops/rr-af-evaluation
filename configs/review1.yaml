@@ -1,0 +1,59 @@
+# Analyses requested in reviewer round 1 (docs/reviews/review_round1.md). Written 2026-12-21, before
+# any of these numbers was computed; approved by the researcher the same day. All are sensitivity or
+# reporting analyses: the primary model, threshold (0.5), labels and splits are unchanged, and no
+# result below is used to choose a model, feature set or threshold.
+results_dir: results/review1
+interim_dir: data/interim/review1
+predictions_dir: data/predictions/review1
+threshold: 0.5
+bootstrap: {n: 2000, seed: 0}
+model_seed: 42
+
+# R1-M1: the primary rule drops RR next to annotated ectopic beats. An RR-only device cannot do this.
+# Test MITDB and NSRDB with all beats kept (reference .atr beats, any beat type, RR 0.25-2.5 s),
+# (a) with the primary development model and (b) with a model trained with all beats kept
+# (data/interim/ref_keep.parquet, unlabelled windows dropped). Also describe the windows that the
+# primary rule loses (fewer than 20 valid RR).
+m1:
+  test: [mitdb, nsrdb]
+  keep_training_data: data/interim/ref_keep.parquet
+  primary_training_data: data/interim/phase2/dev_w60.parquet
+
+# R1-M2: compare the data-definition arms on one common window set (windows present in every arm),
+# scored against the primary (reference) labels, paired subject-clustered bootstrap vs the primary arm.
+m2:
+  arms: [thesis, thesis_labelled, ref_keep, ref_bridge, ref_exclude, ref_exclude_labelled]
+  reference: ref_exclude_labelled
+  score: "xgb|time+nonlinear"
+
+# R1-M4: calibration-in-the-large with clipping 1e-6 (as reported), 1e-3 and 1e-2; observed/expected
+# ratio; and a prior-shift correction that moves every logit by logit(test prevalence) - logit(training
+# prevalence). The correction uses the test prevalence (one number per test set, not individual labels);
+# it is a what-if, not a performance estimate.
+m4:
+  clips: [1.0e-6, 1.0e-3, 1.0e-2]
+
+# R1-m5 / question 3: false-alarm episodes (a) as reported, (b) merging runs separated only by excluded
+# windows, (c) without false-positive windows next to (+-1 window) an AF window of the same record.
+m5: {boundary_windows: 1}
+
+# ---- Amendment, reviewer round 2 (docs/reviews/review_round2.md), 2026-12-21 ----
+# Correction to the header above: this file was written after the round-1 reviewer report, and that
+# report already contained preliminary recomputations of some of these quantities (the intercept at
+# several clipping levels, an approximate prevalence-expected PPV). These analyses are therefore post hoc,
+# review-driven sensitivity analyses, not pre-specified ones.
+# m6 (PPV expected from cross-validated sensitivity/specificity at the test prevalence, and AF-positive
+# subjects per test set) was implemented in scripts/review1_analyses.py without an entry here; it is
+# recorded now, after it was run.
+# m5 was corrected after its first run: the count of episodes touching an AF window first counted
+# records, not episodes; it was fixed and re-run before any manuscript text used it.
+# r2: checks requested in round 2 - reconciliation of lost windows with the flow diagram, MITDB label
+# changes and false positives per record (all beats vs primary rule), and calibration bins with n and
+# subject-clustered bootstrap CIs. Planned here before being run.
+m6: {settings: [ext__afdb+ltafdb__mitdb__w60, ext__afdb+ltafdb__cinc2017__w30], cv_repeats: all}
+r2: {reliability_ci: cluster_bootstrap}
+
+# ---- Amendment, reviewer round 3 (docs/reviews/review_round3.md), 2026-12-21 ----
+# r3: share of false-alarm episodes (as reported) from the top 10% of subjects, per setting. Post hoc,
+# planned here before being run.
+r3: {top_share: 0.1}

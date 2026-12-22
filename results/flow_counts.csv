@@ -1,0 +1,6 @@
+source,window_s,records,subjects,records_without_window,records_without_window_ids,candidate_windows,excluded_lt20_rr,excluded_unlabelled,excluded_noisy,unlabelled_record_ids,analysed_records,analysed_subjects,analysed_windows,analysed_af,analysed_non_af,label_counts,records_shorter_than_window,noisy_records_with_window,analysed_af_records
+afdb,60,25,25.0,0,,14930,0,0,0,,25,25.0,14930,5626,9304,,,,
+ltafdb,60,84,84.0,0,,114365,1549,1132,0,LTAFDB:64,84,84.0,111684,60731,50953,,,,
+mitdb,60,48,47.0,2,MITDB:107 MITDB:232,1369,131,0,0,,46,45.0,1238,136,1102,,,,
+nsrdb,60,18,18.0,0,,23048,8,0,0,,18,18.0,23040,0,23040,,,,
+cinc2017,30,8528,,1063,,8409,107,0,126,,7344,,8176,734,7442,N=5076 O=2415 AFIB=758 NOISY=279,967.0,121.0,640.0

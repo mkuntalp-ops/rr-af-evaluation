@@ -1,0 +1,38 @@
+# Phase 2 (E6-E10). Primary data definition from decision K1: reference beats, RR next to ectopy
+# excluded, windows before the first rhythm label excluded. Everything else as in phase1.yaml.
+datasets_root: data/raw
+cinc2017:
+  root: /Volumes/KIOXIA/Datasets/cinc2017/training2017   # user's existing copy, read only
+  labels: /Volumes/KIOXIA/Datasets/cinc2017/REFERENCE.csv  # v3 labels (A 758, N 5076, O 2415, ~ 279)
+interim_dir: data/interim/phase2
+predictions_dir: data/predictions/phase2
+results_dir: results/phase2
+window: {length_s: 60, min_rr: 20, rr_min: 0.25, rr_max: 2.5, af_threshold: 0.5}
+window_lengths: [30, 60, 120]
+sources: {afdb: qrsc+qrs, ltafdb: atr, mitdb: atr, nsrdb: atr}
+ectopy: exclude
+default_rhythm: {nsrdb: N}   # NSRDB has no rhythm annotations; all subjects are in sinus rhythm
+drop_unlabelled: true
+models:
+  lr:  {class_weight: balanced, solver: liblinear}
+  rf:  {n_estimators: 400, class_weight: balanced}
+  xgb: {n_estimators: 300, max_depth: 5, learning_rate: 0.05, subsample: 0.8}
+threshold: 0.5
+model_seed: 42
+cv: {n_splits: 5, repeats: 5, seeds: [0, 1, 2, 3, 4]}
+bootstrap: {n: 2000, seed: 0}
+external:   # [train databases, test database, window length]; no retraining on the test database
+  - [[afdb], ltafdb, 60]          # E6
+  - [[ltafdb], afdb, 60]          # E6, reverse
+  - [[afdb], mitdb, 60]           # E7
+  - [[afdb], nsrdb, 60]           # E7
+  - [[afdb, ltafdb], mitdb, 60]   # E7, development model
+  - [[afdb, ltafdb], nsrdb, 60]   # E7, development model
+  - [[afdb], cinc2017, 30]        # E8
+  - [[afdb, ltafdb], cinc2017, 30]  # E8
+dl:   # E10, fixed settings, no early stopping, no tuning
+  max_len: 240
+  epochs: 8
+  batch_size: 256
+  learning_rate: 0.001
+  seed: 0

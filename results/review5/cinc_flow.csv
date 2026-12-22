@@ -1,0 +1,6 @@
+label,recordings,short,no_window,noisy,analysed,windows,recordings_with_two_windows
+AFIB,758,110,8,0,640,734,94
+N,5076,524,35,0,4517,4925,408
+O,2415,197,31,0,2187,2517,330
+NOISY,279,136,22,121,0,0,0
+Total,8528,967,96,121,7344,8176,832

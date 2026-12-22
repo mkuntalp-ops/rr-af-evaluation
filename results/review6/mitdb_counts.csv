@@ -1,0 +1,5 @@
+group,windows,tp,fp,tn,fn
+"common, primary labels",1238,136,90,1012,0
+"common, all-beats labels",1238,135,91,1012,0
+only with all beats kept,202,1,16,185,0
+"all windows, all-beats labels",1440,136,107,1197,0

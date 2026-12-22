@@ -1,0 +1,42 @@
+# Phase 3 (E11-E15). Written 2026-12-21, before any Phase 3 number was computed.
+results_dir: results/phase3
+threshold: 0.5            # unchanged; curves over other thresholds are descriptive only
+bootstrap: {n: 2000, seed: 0}   # subject-clustered, same draws for both arms of a contrast
+
+e12:
+  # Researcher decision K6 (2026-12-21). Disclosure: the Phase 1 point estimates and 95% CIs of this
+  # contrast were already known when the margin was proposed, so this is not a blinded pre-specification.
+  margin_auc: 0.005
+  contrast: "AUC(time+nonlinear) - AUC(time), same windows, same folds, paired bootstrap"
+  rules:
+    superiority: "95% CI lower bound > 0"
+    equivalence: "90% CI inside (-margin, +margin)  (TOST, alpha 0.05)"
+    time_only_non_inferior: "90% CI upper bound < margin (one-sided alpha 0.05)"
+  primary: {predictions: data/predictions/ref_exclude_labelled.parquet, model: xgb}
+  # secondary family: Holm-adjusted bootstrap p values, descriptive
+  secondary:
+    - {predictions: data/predictions/ref_exclude_labelled.parquet, model: lr}
+    - {predictions: data/predictions/thesis.parquet, model: xgb}
+    - {predictions: data/predictions/thesis_holdout.parquet, model: xgb}
+    - {predictions: data/predictions/phase2/dev_w30_labelled.parquet, model: xgb}
+    - {predictions: data/predictions/phase2/dev_w120_labelled.parquet, model: xgb}
+    - {predictions: data/predictions/phase2/ext__afdb__ltafdb__w60.parquet, model: xgb}
+    - {predictions: data/predictions/phase2/ext__ltafdb__afdb__w60.parquet, model: xgb}
+    - {predictions: data/predictions/phase2/ext__afdb+ltafdb__mitdb__w60.parquet, model: xgb}
+    - {predictions: data/predictions/phase2/ext__afdb+ltafdb__cinc2017__w30.parquet, model: xgb}
+  # Reviewer question 5 (DFA alpha2 undefined in ~58% of windows, missingness tied to class):
+  # same folds, time+nonlinear without alpha2. Also tested against the same margin.
+  alpha2_sensitivity: {data: ref_exclude, drop_unlabelled: true, models: [lr, xgb]}
+
+e13:
+  calibration_bins: 10
+  decision_curve_thresholds: [0.01, 0.99, 0.01]
+  assumed_prevalence: [0.01, 0.05, 0.10, 0.30]   # what-if PPV/NPV from sensitivity and specificity
+  settings:
+    - data/predictions/ref_exclude_labelled.parquet
+    - data/predictions/phase2/ext__afdb__ltafdb__w60.parquet
+    - data/predictions/phase2/ext__ltafdb__afdb__w60.parquet
+    - data/predictions/phase2/ext__afdb+ltafdb__mitdb__w60.parquet
+    - data/predictions/phase2/ext__afdb+ltafdb__nsrdb__w60.parquet
+    - data/predictions/phase2/ext__afdb+ltafdb__cinc2017__w30.parquet
+  score: "xgb|time+nonlinear"

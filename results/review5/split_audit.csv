@@ -1,0 +1,7 @@
+check,value,passed
+"largest number of subjects in both training and test set, over 25 folds",0.0,True
+folds identical to the run record (of 25),25.0,True
+subject identifiers of MITDB 201 and 202,1.0,True
+"records shared by development and MITDB, NSRDB, CinC 2017 test sets",0.0,True
+"repeat 0, fold 0: largest difference between the imputation values and the training-row medians",0.0,True
+"repeat 0, fold 0: largest difference between refitted and saved test scores",0.0,True

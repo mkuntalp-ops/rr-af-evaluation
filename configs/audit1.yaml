@@ -1,0 +1,24 @@
+# Analyses requested by the external code audit of commit 30acd67 (docs/reviews/code_audit_1.pdf; Gemini 4 Neon in Google Antigravity, per the researcher).
+# Written 2026-12-21 before any of these analyses was run. All are post hoc: none is used to choose a
+# model, feature set or threshold, and the primary results are not replaced by them.
+results_dir: results/audit1
+predictions_dir: data/predictions/audit1
+bootstrap: {n: 2000, seed: 0}
+threshold: 0.5
+margin_auc: 0.005          # the Phase 3 margin, for reference only
+# CODE-05: with the exclude rule, an excluded interval leaves a time gap inside the window, and
+# successive-difference features (RMSSD, pNN50, SD1, SD2, SD1/SD2) were computed across it.
+# Sensitivity analysis: recompute these five features from truly adjacent RR pairs only (the start
+# beat of an interval is the end beat of the previous one) and refit XGBoost (fixed settings) on the
+# same 5x5 folds (time and time+nonlinear), and once on all development windows for MITDB.
+# Sequence features (sample/permutation entropy, DFA, Higuchi) are left unchanged and this is stated.
+gap_sensitivity:
+  development: data/interim/phase2/dev_w60.parquet
+  original_predictions: data/predictions/phase2/dev_w60_labelled.parquet
+  folds_from: results/phase2/run_dev_w60_labelled.json
+  external: {test: data/interim/phase2/mitdb_w60.parquet, original_predictions: data/predictions/phase2/ext__afdb+ltafdb__mitdb__w60.parquet}
+  adjacency_tolerance_s: 1.0e-6
+# CODE-08: how many dropped last windows were complete 60 s windows (signal length from .hea).
+last_window: {databases: [afdb, ltafdb, mitdb, nsrdb]}
+# CODE-09: SHA-256 of the CinC 2017 label file and waveforms; DFA alpha2 missingness in 30 s windows.
+cinc_checksums: {out: results/audit1/cinc2017_SHA256SUMS.txt}

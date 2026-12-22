@@ -1,0 +1,63 @@
+{
+ "utc": "2026-12-21T07:31:27+00:00",
+ "command": [
+  "scripts/compare_distributions.py"
+ ],
+ "git_commit": "e8db64c69101dc5be2153ad578ac801ced905f4f",
+ "git_dirty": true,
+ "code_sha256": {
+  "configs/phase1.yaml": "1d73e068cd71672c8e5532c2c922b76deebdd7a728aa10a8582ef98d383e2414",
+  "configs/phase2.yaml": "4c96180b698780c141a872504cdd2382c156898d5a54d96772c3da238e37ff8a",
+  "configs/phase3.yaml": "eb391357f76586c5284b9b746274c81c0c92277207b421b7ceb6d67f5afef27d",
+  "scripts/annotation_audit.py": "3ce69e1fac90e1dae82605f8ed487bc82c041880e7d6b8406ce40dff3d6cdeee",
+  "scripts/build_features.py": "7ffa1caa7c6cc315b4f00674e3adad8e8114a7a67a562e08d144b74c769a0cfd",
+  "scripts/build_phase2.py": "c578062210c0974f59a7fbab3096f678aa0539d6609f80ec1809c318bcfad1c0",
+  "scripts/compare_distributions.py": "2deb2dc9d946fe507886252b4ce4ac3df17a36ddc42537d745fe3204e57dc382",
+  "scripts/error_analysis.py": "daaa9a788b3312a5fccdb1a50f59372d793cc5bdfcc437054da26257a7e13dd1",
+  "scripts/evaluate.py": "48e3948fabb5c846918a2cd4779c60eefe4489f1d862adfbdeb4c7540c309f80",
+  "scripts/make_figures.py": "f722ec3031ddce3eccd20585abb861f21b5c66db7162d84a88cca2a4f34e14a9",
+  "scripts/make_phase2_report.py": "46e96c37e0bf9b6ddcb2b728daddd8555ff03e03a9a5833d260425395faff5b4",
+  "scripts/make_phase3_report.py": "ce432dd7c1bb78c29937a14fad0f0e21a3a178a41a650bd1d45576eedc0f7789",
+  "scripts/make_tables.py": "398dbcfb453ef6f2afb4e9207245b1e66b0dc7be4b694b0b18038ebf29530c5a",
+  "scripts/phase3_clinical.py": "d29e08f3ebcffaafb1050709c12d61509e74ec5aebe9052662166f86612170d9",
+  "scripts/phase3_stats.py": "47e81d4e4e5633325dd50497e209cb5cca6cda1ff9765af84bf0b414befe32a3",
+  "scripts/run_dl.py": "9cdb1e51658347f02a2880e7a4097ffbe4e60a89c4cc35f89965dc26c496a9fe",
+  "scripts/run_external.py": "cbc268038cd56301b7f4777f94e6a5a1a4784fb69e29ed4482de6f6c5c55e4af",
+  "scripts/run_models.py": "0f36735822e479cb11632ada4ea815138631ce1f4a130b7c145d7dd181b5dcb7",
+  "scripts/save_final_model.py": "24ec162ac70f4107452e33342972ed50d9de5c455f80dfa5300f4bd4778b60e5",
+  "src/rraf/__init__.py": "51b3d4f5ad4df86ba4172a6ecb8df4ac2f77c533708824338823ec9da10fd8e5",
+  "src/rraf/cinc.py": "288b0d2ae377f0a698fd05c938a050a692576a3987d6d23ef89345aa7507ddb1",
+  "src/rraf/dataset.py": "8876f1c1153712b94b5372364b402a483c72534f98e05c19e697e7b2b5cab1ad",
+  "src/rraf/features.py": "e2e3c49b4119db37acf2b32232f3c948dff853f822dea2208bfd2ca18923b705",
+  "src/rraf/io.py": "37245dfd29410944aaf8c04dd980bf9a6561dcac5e72127ba6ca407d455c6b1c",
+  "src/rraf/metrics.py": "1f8a59e7b4f04639ce0b6b488cb08ae986c9b08e338e38e3f53e1cfb3d302795",
+  "src/rraf/models.py": "30750c3838b5796dab6c013781da981ea8543da7b73318ea4422b91b02f4fe15",
+  "src/rraf/predict.py": "06ceca24269430dc6002821cb145793d5fc80d6702eaaead0dda141f05d2ee88",
+  "src/rraf/rr.py": "bec735449d6efd98db4ba69162923c79fbfe6178efbebfd5d65a36e98189ddf1",
+  "src/rraf/runinfo.py": "1b662bf1b20bbc86d8a9a78d2a44a78acfb2ea8ecedd5f54f7483f9d4a97ab6e"
+ },
+ "input_sha256": {
+  "data/interim/phase2/afdb_w30.parquet": "9a3cce55770925ba2177ed4f5ba21a8bd68c685b221fc16e2a2acfde59c11890",
+  "data/interim/phase2/afdb_w60.parquet": "45195db36c0ada0dc6221b23b497b51b98a058280b942f6c176b2916e9903718",
+  "data/interim/phase2/cinc2017_w30.parquet": "765eb6a1402dbbdca4ff7aca99d2aff2f5ae5da94d931320962fe583b0f7e35c",
+  "data/interim/phase2/dev_w30.parquet": "93210f2edce7936e930c5a045bdcc16338c0fce252a202e4e68f5abd51336185",
+  "data/interim/phase2/dev_w60.parquet": "326c2a5aee3228d77c52afee6b8beab22e821ea760b72788a36fa9913d6c786e",
+  "data/interim/phase2/ltafdb_w30.parquet": "fd54afc8cbc4b252b7e9e6417114b08b37e61f7f25df6d8d7fbed9308d9718bb",
+  "data/interim/phase2/ltafdb_w60.parquet": "14119e79c946f8d187062ca97fecd0bf902ccd16e5af8f8d51a9421616aaeb87",
+  "data/interim/phase2/mitdb_w30.parquet": "18e7ad0af132a9996b2317734334c6bacbfa9d01ba04f35937e093b129b0cce0",
+  "data/interim/phase2/mitdb_w60.parquet": "b8264fe40829a2da7f47be20deb1b70cb325600c68c4c12f6f9c011380073e86",
+  "data/interim/phase2/nsrdb_w30.parquet": "3737c22d1a10aec0ad80925b62e68ce930bc19b969da6458004b3e70ba875e78",
+  "data/interim/phase2/nsrdb_w60.parquet": "249127c0f33288315e3dacea18a2c8a6af73b0feb845e906b357134e5cda6f0f"
+ },
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.10.0",
+  "xgboost": "3.4.1",
+  "wfdb": "6.3.0"
+ },
+ "python": "3.12.13",
+ "platform": "macOS-27.3-arm64-arm-64bit",
+ "backend": "CPU"
+}
