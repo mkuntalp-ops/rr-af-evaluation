@@ -12,7 +12,7 @@ mostly atrial fibrillation. It is not a medical device and has not been evaluate
   (m=2, r=0.2·SD), permen (order 3), dfa_a1 (scales 4–16), dfa_a2 (16 to N/4, at least 5 scales),
   higuchi (kmax 10).
 - Missing values (NaN) are replaced by the training medians in `imputer.json`. DFA α2 is missing in
-  about 62% of training windows; removing it did not change the ROC-AUC (Phase 3, E12).
+  about 62% of training windows; removing it did not change the ROC-AUC (`results/phase3/e11_e12_contrasts.csv`).
 
 ## Output
 P(AF window). The operating threshold is 0.5. It was fixed in advance and never tuned.
@@ -26,13 +26,13 @@ P(AF window). The operating threshold is 0.5. It was fixed in advance and never 
 - Model: XGBoost with 300 trees, depth 5, learning rate 0.05, subsample 0.8, seed 42, inside a
   pipeline with median imputation. No hyperparameter search.
 
-## Expected performance (see docs/phase1–3 reports)
+## Expected performance (`results/e3_e4_metrics.csv`, `results/phase2/`, `results/phase3/`)
 - Subject-grouped CV: ROC-AUC 0.997, sensitivity 98.3%, specificity 98.4%.
 - External databases, without retraining: ROC-AUC 0.959–0.996. Specificity and PPV drop; for
   example, PPV was 49.9% on CinC 2017 (30 s, single lead).
 - Calibration does not transfer: calibration intercepts ranged from −3.7 to +2.1 across databases.
   Recalibrate before reading the output as a probability.
-- Known failure modes: atrial flutter and junctional rhythm (71–100% flagged), RR series from
+- Known failure modes: atrial flutter (61% flagged in cross-validation, 16 of 16 windows on MITDB), RR series from
   unaudited QRS detectors, low AF prevalence, and poor signal quality (detector disagreement).
 
 ## Use

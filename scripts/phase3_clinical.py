@@ -187,25 +187,19 @@ def figures(rel, curves, table):
     short = {"ref_exclude_labelled": "Development CV", "ext__afdb+ltafdb__cinc2017__w30": "CinC 2017, 30 s"}
     for ax, t in zip(axes, short):
         c = curves[curves.tag == t]
-        ax.axhline(0, color=MUTED, lw=1)
-        ax.plot(c.threshold, c.treat_all, color=ORANGE, lw=2)
-        ax.plot(c.threshold, c.net_benefit, color=BLUE, lw=2)
+        ax.axhline(0, color=MUTED, lw=1, label="Treat none")
+        ax.plot(c.threshold, c.treat_all, color=ORANGE, lw=2, ls="--", label="Treat all")
+        ax.plot(c.threshold, c.net_benefit, color=BLUE, lw=2, label="Model")
         top = c.net_benefit.max()
-        ylo = -0.05 * max(top, 0.05)
-        ax.set_ylim(ylo, top * 1.15)
-        # label the model curve at its last point inside the axes (audit CODE-10: at threshold 0.99 the
-        # CinC 2017 curve lies below the lower limit, which hid the label)
-        vis = c[c.net_benefit >= ylo]
-        ax.text(vis.threshold.iloc[-1], vis.net_benefit.iloc[-1] + 0.03 * top, "Model", color=INK, fontsize=8.5, ha="right")
-        i = int(np.argmin(np.abs(c.treat_all.to_numpy() - 0.5 * top)))
-        ax.text(c.threshold.iloc[i] + 0.02, c.treat_all.iloc[i], "Treat all", color=INK, fontsize=8.5, ha="left", va="center")
-        ax.text(0.98, 0.01 * top, "Treat none", color=MUTED, fontsize=8.5, ha="right", va="bottom")
+        ax.set_ylim(-0.05 * max(top, 0.05), top * 1.15)
         ax.set_title(f"{short[t]}, AF prevalence {table.set_index('tag').loc[t].prevalence:.0%}", loc="left", fontsize=10, color=INK)
         ax.set_xlim(0, 1)
         ax.set_xlabel("Threshold probability", color=MUTED)
         style(ax)
     axes[0].set_ylabel("Net benefit (per window)", color=MUTED)
-    fig.savefig(ROOT / "figures/e13_decision_curve.png", dpi=200, facecolor="white")
+    handles, names = axes[0].get_legend_handles_labels()
+    fig.legend([handles[i] for i in (2, 1, 0)], [names[i] for i in (2, 1, 0)], loc="outside upper center", ncols=3, frameon=False, fontsize=9)
+    fig.savefig(ROOT / "figures/e13_decision_curve.png", dpi=300, facecolor="white")
     plt.close(fig)
 
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), layout="constrained")

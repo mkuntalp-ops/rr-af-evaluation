@@ -1,7 +1,7 @@
 # Model card: RR-interval AF window classifier, 30 s windows (XGBoost, time + nonlinear HRV)
 
 **Purpose.** Research model. It is the model behind the CinC 2017 external test of the manuscript
-("AFDB+LTAFDB → CinC 2017 (30 s)"). It was saved after the external code audit (CODE-09); it was
+("AFDB+LTAFDB → CinC 2017 (30 s)"). It was saved after an audit of the code; it was
 refitted with the same data, settings and seed and reproduces the saved CinC 2017 predictions exactly
 (`checks` in `manifest.json`). It is not a medical device.
 

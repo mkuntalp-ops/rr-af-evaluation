@@ -36,6 +36,12 @@ LABEL = {"ltafdb": "LTAFDB vs AFDB", "afdb": "AFDB vs LTAFDB", "mitdb": "MITDB v
          "nsrdb": "NSRDB vs dev", "cinc2017": "CinC vs dev (30 s)"}
 
 
+NICE = {"n_rr": "RR intervals per window", "mean_rr": "Mean RR", "mean_hr": "Mean heart rate", "sdnn": "SDNN", "rmssd": "RMSSD",
+        "pnn50": "pNN50", "sd1": "SD1", "sd2": "SD2", "sd1_sd2": "SD1/SD2", "sampen": "Sample entropy", "permen": "Permutation entropy",
+        "dfa_a1": "DFA α1", "dfa_a2": "DFA α2", "higuchi": "Higuchi dimension", "lf": "LF power", "hf": "HF power", "lf_hf": "LF/HF"}
+SPARSE = 30  # fewer defined windows than this in the test class: value shown as sparse, without colour
+
+
 def describe(x):
     v = x.dropna()
     return {"n": len(x), "missing_pct": 100 * x.isna().mean(), "median": v.median(), "q1": v.quantile(0.25),
@@ -70,27 +76,33 @@ def main():
     feat = out[out.feature != "AF prevalence"]
     smd = feat.pivot_table(index="feature", columns=["comparison", "class"], values="smd", sort=False).reindex(COLS)
     miss = feat.pivot_table(index="feature", columns=["comparison", "class"], values=["train_missing_pct", "test_missing_pct"], sort=False)
-    figure(smd)
+    defined = feat.assign(k=(feat.test_n * (1 - feat.test_missing_pct / 100)).round()).pivot_table(
+        index="feature", columns=["comparison", "class"], values="k", sort=False).reindex(index=COLS, columns=smd.columns)
+    figure(smd, defined)
     write_md(out, smd)
     print(smd.round(2).to_string())
 
 
-def figure(smd):
+def figure(smd, defined):
     # the reverse E6 pair is the exact sign flip of the forward one (pooled SD is symmetric): keep it out of the figure
     smd = smd.drop(columns=LABEL["afdb"], level=0)
+    defined = defined[smd.columns]
+    sparse = (defined > 0) & (defined < SPARSE)
     cmap = LinearSegmentedColormap.from_list("div", ["#257de0", "#efefef", "#ec4647"])
     lim = 1.5
-    fig, ax = plt.subplots(figsize=(10, 6.6), layout="constrained")
-    im = ax.imshow(smd.to_numpy(float).clip(-lim, lim), cmap=cmap, vmin=-lim, vmax=lim, aspect="auto")
+    fig, ax = plt.subplots(figsize=(8.6, 5.2), layout="constrained")
+    im = ax.imshow(smd.mask(sparse).to_numpy(float).clip(-lim, lim), cmap=cmap, vmin=-lim, vmax=lim, aspect="auto")
     for i in range(smd.shape[0]):
         for j in range(smd.shape[1]):
             v = smd.iat[i, j]
-            if pd.notna(v):
-                ax.text(j, i, f"{v:+.2f}", ha="center", va="center", fontsize=7.5, color="#191919" if abs(v) < 1.1 else "white")
+            if sparse.iat[i, j]:
+                ax.text(j, i, f"sparse (n = {int(defined.iat[i, j])})", ha="center", va="center", fontsize=8, color="#666666")
+            elif pd.notna(v):
+                ax.text(j, i, "0.00" if abs(v) < 0.005 else f"{v:+.2f}".replace("-", "−"), ha="center", va="center", fontsize=8.5, color="#191919" if abs(v) < 1.1 else "white")
             else:
-                ax.text(j, i, "undefined", ha="center", va="center", fontsize=7, color="#666666")
-    ax.set_xticks(range(smd.shape[1]), [f"{c}\n{k}" for c, k in smd.columns], fontsize=8, color="#191919")
-    ax.set_yticks(range(smd.shape[0]), [f"{f}{' *' if f in MODEL else ''}" for f in smd.index], fontsize=8.5, color="#191919")
+                ax.text(j, i, "undefined", ha="center", va="center", fontsize=8, color="#666666")
+    ax.set_xticks(range(smd.shape[1]), [f"{c.replace(' (30 s)', '').replace(' vs ', chr(10) + 'vs ')}{'†' if c == LABEL['ltafdb'] else ''}\n{k}{' (30 s)' if '30 s' in c else ''}" for c, k in smd.columns], fontsize=8, color="#191919")
+    ax.set_yticks(range(smd.shape[0]), [f"{NICE[f]}{' *' if f in MODEL else ''}" for f in smd.index], fontsize=9, color="#191919")
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
@@ -99,11 +111,11 @@ def figure(smd):
     ax.grid(which="minor", color="white", lw=2)
     ax.tick_params(which="minor", length=0)
     cb = fig.colorbar(im, ax=ax, shrink=0.6, pad=0.01)
-    cb.set_label("SMD (test − training) / pooled SD, colour clipped at ±1.5", fontsize=8.5, color="#666666")
+    cb.set_label("SMD (test − training) / pooled SD, colour scale ±1.5", fontsize=8.5, color="#666666")
     cb.outline.set_visible(False)
-    ax.set_title("Feature shift between training and external test data, within class  (* = in model)",
-                 loc="left", fontsize=10.5, color="#191919")
-    fig.savefig(ROOT / "figures/tripod20c_feature_shift.png", dpi=200, facecolor="white")
+    ax.set_title("Within-class feature shift between training and evaluation databases  (* = in model)",
+                 loc="left", fontsize=10, color="#191919")
+    fig.savefig(ROOT / "figures/tripod20c_feature_shift.png", dpi=300, facecolor="white")
 
 
 def write_md(out, smd):

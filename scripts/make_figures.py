@@ -15,7 +15,7 @@ BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e
 plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED,
                      "ytick.color": MUTED, "axes.edgecolor": GRID, "axes.spines.top": False,
                      "axes.spines.right": False, "figure.facecolor": "#ffffff", "axes.facecolor": "#ffffff",
-                     "savefig.dpi": 200})
+                     "savefig.dpi": 300})
 
 
 def load(tag):
@@ -44,6 +44,10 @@ def record39(d):
     g = r.groupby(r.window // 60).miss.agg(["mean", "size"])
     g = g[g["size"] >= 10]
     b.bar(g.index + 0.5, 100 * g["mean"], width=0.86, color=ORANGE)
+    for h in g.index[g["mean"] == 0]:  # an hour with AF windows and none missed must not look like an hour without AF
+        b.text(h + 0.5, 3, "0", ha="center", va="bottom", fontsize=9, color=INK)
+    for h in sorted(set(range(25)) - set(g.index)):
+        b.axvspan(h, h + 1, color="#efefef", lw=0)
     b.set(ylabel="Missed (%)", xlabel="Hours from start of recording", ylim=(0, 100), xlim=(0, 25))
     for ax in (a, b):
         ax.grid(axis="y", color=GRID, lw=0.8)
@@ -63,9 +67,10 @@ def per_record():
         ax.text(len(q), 100 * q[col].median() - 3, f"median {100 * q[col].median():.1f}%", ha="right", va="top", color=MUTED)
         for i in range(3):
             ax.annotate(q.record[i], (i + 1, 100 * q[col][i]), xytext=(8, 0), textcoords="offset points", va="center", fontsize=9)
-        ax.set(xlabel=f"Records with ≥ 10 {'AF' if col == 'sensitivity' else 'non-AF'} windows (n = {len(q)}), worst to best", ylim=(0, 104))
+        ax.set(xlabel=f"Subjects with ≥ 10 {'AF' if col == 'sensitivity' else 'non-AF'} windows\n(n = {len(q)}), worst to best", xlim=(-1, len(q) + 2), ylim=(0, 104))
+        ax.set_ylabel(f"{name} (%)")
         ax.xaxis.label.set_size(9)
-        ax.set_title(f"{name} (%) per record", loc="left", fontsize=11)
+        ax.set_title(f"{name} per subject", loc="left", fontsize=11)
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
     fig.savefig(ROOT / "figures/e5_per_record.png")

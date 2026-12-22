@@ -4,7 +4,7 @@ Code, configurations, saved models and result files for a study of how the discr
 point, calibration and false-alarm burden of an RR-interval atrial fibrillation (AF) detector carry over
 from two development databases (AFDB, LTAFDB) to others (MITDB, NSRDB, CinC 2017).
 
-The manuscript is in preparation. This is research code: it is not a medical device and has not been
+A manuscript describing the study is being prepared for submission. This is research code: it is not a medical device and has not been
 evaluated prospectively.
 
 ## Contents
@@ -84,7 +84,9 @@ The deep-learning reference depends on the hardware and may differ slightly.
 - The files were copied unchanged from a private development repository (commit in `SOURCE_COMMIT`).
   Commit identifiers and some paths in run records and comments (for example `docs/reviews/`) refer to it.
 - Not included: the original study's code and the files that compare it with this reimplementation, the
-  manuscript files with the scripts and tests that depend on them, and the window-level predictions.
+  manuscript files with the scripts and tests that depend on them. The window-level predictions are not in
+  the repository but are attached to the release
+  [v1.0.0](https://github.com/mkuntalp-ops/rr-af-evaluation/releases/tag/v1.0.0).
 - An AI assistant (Claude, Anthropic) wrote most of the code under the authors' direction. "Review" and
   "audit" in file names refer to checks by AI models, not to independent human review.
 

@@ -1,0 +1,17 @@
+main_rhythm,windows,fp,setting,share_of_fp
+AFL,85,68,ltafdb__afdb__w60,0.05259087393658159
+J,308,218,ltafdb__afdb__w60,0.168600154679041
+N,8911,1007,ltafdb__afdb__w60,0.7788089713843774
+AFL,16,16,afdb__mitdb__w60,0.4
+BII,10,0,afdb__mitdb__w60,0.0
+N,1061,24,afdb__mitdb__w60,0.6
+PREX,11,0,afdb__mitdb__w60,0.0
+T,4,0,afdb__mitdb__w60,0.0
+AFL,16,16,afdb+ltafdb__mitdb__w60,0.47058823529411764
+BII,10,0,afdb+ltafdb__mitdb__w60,0.0
+N,1061,18,afdb+ltafdb__mitdb__w60,0.5294117647058824
+PREX,11,0,afdb+ltafdb__mitdb__w60,0.0
+T,4,0,afdb+ltafdb__mitdb__w60,0.0
+AFL,85,52,cv_afdb_mean_of_5_repeats,0.15160349854227406
+J,308,17,cv_afdb_mean_of_5_repeats,0.04956268221574344
+N,8911,274,cv_afdb_mean_of_5_repeats,0.7988338192419825

@@ -245,7 +245,8 @@ def package_notes():
 README = """# Window-level predictions (version 1)
 
 XGBoost, 60 s windows (30 s for CinC 2017); decision threshold 0.5. Written by `scripts/review5_analyses.py`.
-Status: prepared for deposit, not published.
+Authors: İsmail Işık, Damla Gürkan Kuntalp, Mehmet Kuntalp (Dokuz Eylül University, İzmir, Türkiye).
+Code and models: https://github.com/mkuntalp-ops/rr-af-evaluation
 
 - `candidate_windows.csv.gz`: every candidate window and its status (analysed, or the reason for exclusion),
   under the primary RR rule. Windows are numbered from the start of the record. The last window that contains

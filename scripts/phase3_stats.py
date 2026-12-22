@@ -44,11 +44,14 @@ def contrast(df, a, b, label, cfg, margin):
     d = d[np.isfinite(d)]  # audit CODE-04: a draw without both classes has no AUC; drop it from every summary
     lo95, hi95 = percentile_ci(d, 0.95)
     lo90, hi90 = percentile_ci(d, 0.90)
-    p2 = min(1.0, 2 * min(np.mean(d <= 0), np.mean(d >= 0)))
-    ptost = max(np.mean(d <= -margin), np.mean(d >= margin))
+    # draws in the relevant tail; (k + 1) / (B + 1) keeps a bootstrap p value away from zero
+    # (Davison and Hinkley 1997, section 4.2; Phipson and Smyth 2010)
+    k2 = int(min(np.sum(d <= 0), np.sum(d >= 0)))
+    kt = int(max(np.sum(d <= -margin), np.sum(d >= margin)))
+    p2, ptost = min(1.0, 2 * (k2 + 1) / (len(d) + 1)), (kt + 1) / (len(d) + 1)
     return {"contrast": label, "a": a, "b": b, "repeats": len(ca), "clusters": n, "windows": len(df),
             "auc_a": pa, "auc_b": pb, "delta": pa - pb, "lo95": lo95, "hi95": hi95, "lo90": lo90, "hi90": hi90,
-            "p_two_sided": p2, "p_tost": ptost, "valid_draws": len(d),
+            "p_two_sided": p2, "p_tost": ptost, "tail_two_sided": k2, "tail_tost": kt, "valid_draws": len(d),
             "superior": lo95 > 0, "equivalent": (lo90 > -margin) and (hi90 < margin),
             "b_non_inferior": hi90 < margin}
 

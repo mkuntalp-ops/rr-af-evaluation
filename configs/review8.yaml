@@ -1,0 +1,6 @@
+# Descriptive follow-up to review round 8 (Gemini 4 Neon in Google Antigravity; an AI review of the submission files).
+# Written 2026-12-22 before scripts/review8_analyses.py was run, but after the main results were known and after the
+# review had stated most of the values: post hoc. No model, label, fold, threshold or published interval changes.
+results_dir: results/review8
+threshold: 0.5
+ppv_policy: keep   # MITDB bootstrap draws without an AF subject keep PPV = 0; dropping them is only reported for comparison
